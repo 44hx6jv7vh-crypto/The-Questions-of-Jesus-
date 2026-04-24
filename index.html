@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Questions of Jesus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6ef;
+    --parchment: #f2eadb;
+    --ink: #1c1812;
+    --warm-mid: #8a7060;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --separator: #d6c9b2;
+    --red: #8b2020;
+    --olive: #5a6b3a;
+    --deep-blue: #1e2f4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .page-header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  h1 em { font-style: italic; color: var(--gold-light); }
+
+  .header-sub {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: rgba(250,246,239,0.55);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* STATS */
+  .stats-strip {
+    display: flex;
+    background: var(--deep-blue);
+  }
+
+  .stat-cell {
+    flex: 1;
+    padding: 20px 12px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-num {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250,246,239,0.5);
+    line-height: 1.4;
+  }
+
+  /* TABS */
+  .tabs-bar {
+    display: flex;
+    background: var(--parchment);
+    border-bottom: 1px solid var(--separator);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    padding: 16px 20px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--gold); font-weight: 600; }
+
+  /* SEARCH */
+  .search-wrap {
+    max-width: 760px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 11px 18px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    font-style: italic;
+    background: white;
+    border: 1px solid var(--separator);
+    border-radius: 2px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--gold); }
+  .search-input::placeholder { color: var(--warm-mid); }
+
+  /* CONTENT */
+  .tab-content { display: none; max-width: 760px; margin: 0 auto; padding: 36px 24px 72px; }
+  .tab-content.active { display: block; }
+
+  .intro-block {
+    background: var(--parchment);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    margin-bottom: 36px;
+    font-style: italic;
+    color: var(--warm-mid);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* BOOK GROUPS */
+  .book-group { margin-bottom: 40px; }
+
+  .book-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+
+  .question-item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 0 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(214,201,178,0.4);
+    align-items: start;
+  }
+
+  .question-item:hover {
+    background: rgba(184,134,11,0.04);
+    margin: 0 -10px;
+    padding: 12px 10px;
+  }
+
+  .q-ref {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-align: right;
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+
+  .q-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.98rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .q-asked-by {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin-top: 3px;
+    background: rgba(138,112,96,0.1);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+
+  /* ANSWERED TAB */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 40px 0 24px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--separator);
+  }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    white-space: nowrap;
+  }
+
+  .answer-card {
+    background: white;
+    border: 1px solid var(--separator);
+    border-left: 4px solid transparent;
+    margin-bottom: 20px;
+    padding: 20px 24px;
+  }
+
+  .answer-card[data-type="direct"] { border-left-color: var(--olive); }
+  .answer-card[data-type="substantive"] { border-left-color: var(--gold); }
+  .answer-card[data-type="silence"] { border-left-color: var(--warm-mid); }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .ref-badge {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    border: 1px solid rgba(184,134,11,0.3);
+    padding: 2px 9px;
+    border-radius: 2px;
+  }
+
+  .type-badge {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  .type-badge.direct { background: rgba(90,107,58,0.1); color: var(--olive); border: 1px solid rgba(90,107,58,0.25); }
+  .type-badge.substantive { background: rgba(184,134,11,0.1); color: var(--gold); border: 1px solid rgba(184,134,11,0.25); }
+  .type-badge.silence { background: rgba(138,112,96,0.1); color: var(--warm-mid); border: 1px solid rgba(138,112,96,0.25); }
+
+  .asker-label { font-size: 0.73rem; color: var(--warm-mid); font-style: italic; margin-left: auto; }
+
+  .question-text {
+    font-style: italic;
+    color: var(--warm-mid);
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--separator);
+    font-size: 0.97rem;
+    line-height: 1.6;
+  }
+
+  .answer-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .answer-text { font-size: 1rem; color: var(--ink); line-height: 1.7; }
+
+  .note-text {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--warm-mid);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--separator);
+    line-height: 1.6;
+  }
+
+  .hidden { display: none !important; }
+
+  .no-results {
+    text-align: center;
+    font-style: italic;
+    color: var(--warm-mid);
+    padding: 48px 20px;
+  }
+
+  @media (max-width: 560px) {
+    .stats-strip { flex-wrap: wrap; }
+    .stat-cell { min-width: 50%; }
+    .question-item { grid-template-columns: 44px 1fr; }
+    .asker-label { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <p class="eyebrow">Scripture Reference</p>
+  <h1>The Questions<br>of <em>Jesus</em></h1>
+  <p class="header-sub">A complete reference across the four Gospels</p>
+</header>
+
+<div class="stats-strip">
+  <div class="stat-cell">
+    <span class="stat-num">307</span>
+    <span class="stat-label">Questions Jesus asked</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">183</span>
+    <span class="stat-label">Questions asked to Jesus</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">~10</span>
+    <span class="stat-label">Questions he answered directly</span>
+  </div>
+</div>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab('asked-by', this)">Jesus Asked</button>
+  <button class="tab-btn" onclick="switchTab('asked-to', this)">Asked to Jesus</button>
+  <button class="tab-btn" onclick="switchTab('answered', this)">Jesus Answered</button>
+</nav>
+
+<div class="search-wrap">
+  <input type="text" class="search-input" id="searchInput" placeholder="Search by keyword or reference…" oninput="filterAll()">
+</div>
+
+<!-- TAB 1: Questions Jesus Asked -->
+<div class="tab-content active" id="tab-asked-by">
+  <div class="intro-block">
+    Scholars count between 173 and 307 questions attributed to Jesus in the Gospels, depending on whether parallel passages are counted separately. Jesus asked far more questions than he answered — and often responded to a question with another question.
+  </div>
+
+  <div class="book-group" data-book="matthew">
+    <p class="book-label">Matthew</p>
+    <div class="question-item"><span class="q-ref">5:46</span><span class="q-text">If you love only those who love you, what reward do you have? Don't even the tax collectors do the same?</span></div>
+    <div class="question-item"><span class="q-ref">5:47</span><span class="q-text">And if you greet only your own people, what is unusual about that? Do not even the pagans do the same?</span></div>
+    <div class="question-item"><span class="q-ref">6:25</span><span class="q-text">Is not life more than food, and the body more than clothing?</span></div>
+    <div class="question-item"><span class="q-ref">6:26</span><span class="q-text">Are you not of more value than the birds of the air?</span></div>
+    <div class="question-item"><span class="q-ref">6:27</span><span class="q-text">Can any of you by worrying add a single moment to your lifespan?</span></div>
+    <div class="question-item"><span class="q-ref">6:28–30</span><span class="q-text">Why do you worry about clothes? Will he not much more clothe you, O you of little faith?</span></div>
+    <div class="question-item"><span class="q-ref">7:3</span><span class="q-text">Why do you notice the splinter in your brother's eye yet fail to perceive the wooden beam in your own eye?</span></div>
+    <div class="question-item"><span class="q-ref">7:9–10</span><span class="q-text">Who among you will give your children a stone when they ask for bread? Or give them a snake when they ask for fish?</span></div>
+    <div class="question-item"><span class="q-ref">7:16</span><span class="q-text">Do people pick grapes from thornbushes or figs from thistles?</span></div>
+    <div class="question-item"><span class="q-ref">8:26</span><span class="q-text">Why are you so afraid?</span></div>
+    <div class="question-item"><span class="q-ref">9:4</span><span class="q-text">Why do you harbor evil thoughts in your hearts?</span></div>
+    <div class="question-item"><span class="q-ref">9:15</span><span class="q-text">Can the wedding guests mourn as long as the bridegroom is with them?</span></div>
+    <div class="question-item"><span class="q-ref">9:28</span><span class="q-text">Do you believe I can do this?</span></div>
+    <div class="question-item"><span class="q-ref">11:8</span><span class="q-text">What did you go out to the wilderness to see? A prophet?</span></div>
+    <div class="question-item"><span class="q-ref">11:16</span><span class="q-text">To what shall I compare this generation?</span></div>
+    <div class="question-item"><span class="q-ref">12:3</span><span class="q-text">Haven't you read what David did when he and his companions were hungry?</span></div>
+    <div class="question-item"><span class="q-ref">12:11</span><span class="q-text">Which of you who has a sheep that falls into a pit on the Sabbath will not take hold of it and lift it out?</span></div>
+    <div class="question-item"><span class="q-ref">12:29</span><span class="q-text">How can anyone enter a strong man's house and carry off his possessions unless he first ties up the strong man?</span></div>
+    <div class="question-item"><span class="q-ref">12:34</span><span class="q-text">How can you say good things when you are evil?</span></div>
+    <div class="question-item"><span class="q-ref">12:48</span><span class="q-text">Who is my mother? Who are my brothers?</span></div>
+    <div class="question-item"><span class="q-ref">13:51</span><span class="q-text">Have you understood all these things?</span></div>
+    <div class="question-item"><span class="q-ref">14:31</span><span class="q-text">You of little faith, why did you doubt?</span></div>
+    <div class="question-item"><span class="q-ref">15:3</span><span class="q-text">Why do you break the commandment of God for the sake of your tradition?</span></div>
+    <div class="question-item"><span class="q-ref">15:34</span><span class="q-text">How many loaves do you have?</span></div>
+    <div class="question-item"><span class="q-ref">16:8</span><span class="q-text">Do you not yet understand?</span></div>
+    <div class="question-item"><span class="q-ref">16:13</span><span class="q-text">Who do people say the Son of Man is?</span></div>
+    <div class="question-item"><span class="q-ref">16:15</span><span class="q-text">But who do you say that I am?</span></div>
+    <div class="question-item"><span class="q-ref">16:26</span><span class="q-text">What good will it be for someone to gain the whole world, yet forfeit their soul? What can anyone give in exchange for their soul?</span></div>
+    <div class="question-item"><span class="q-ref">17:17</span><span class="q-text">O faithless and perverse generation, how long must I endure you?</span></div>
+    <div class="question-item"><span class="q-ref">19:16</span><span class="q-text">Why do you ask me about what is good?</span></div>
+    <div class="question-item"><span class="q-ref">20:22</span><span class="q-text">Can you drink the cup that I am going to drink?</span></div>
+    <div class="question-item"><span class="q-ref">20:32</span><span class="q-text">What do you want me to do for you?</span></div>
+    <div class="question-item"><span class="q-ref">21:28</span><span class="q-text">What do you think? A man had two sons…</span></div>
+    <div class="question-item"><span class="q-ref">21:42</span><span class="q-text">Have you never read in the Scriptures: "The stone the builders rejected has become the cornerstone"?</span></div>
+    <div class="question-item"><span class="q-ref">22:18</span><span class="q-text">Why are you testing me, you hypocrites?</span></div>
+    <div class="question-item"><span class="q-ref">22:31–32</span><span class="q-text">As for the resurrection of the dead — haven't you read what God told you: "I am the God of Abraham, the God of Isaac, the God of Jacob"?</span></div>
+    <div class="question-item"><span class="q-ref">22:42</span><span class="q-text">What do you think about the Messiah? Whose son is he?</span></div>
+    <div class="question-item"><span class="q-ref">23:17–19</span><span class="q-text">Which is greater, the gold or the temple? Which is greater, the gift or the altar?</span></div>
+    <div class="question-item"><span class="q-ref">23:33</span><span class="q-text">How are you to avoid being sentenced to hell?</span></div>
+    <div class="question-item"><span class="q-ref">26:10</span><span class="q-text">Why do you make trouble for this woman?</span></div>
+    <div class="question-item"><span class="q-ref">26:40</span><span class="q-text">Could you not watch with me for one brief hour?</span></div>
+    <div class="question-item"><span class="q-ref">26:53–54</span><span class="q-text">Do you think I cannot call on my Father? But how then would the Scriptures be fulfilled?</span></div>
+    <div class="question-item"><span class="q-ref">26:55</span><span class="q-text">Have you come out with swords and clubs to capture me as though I were leading a rebellion?</span></div>
+    <div class="question-item"><span class="q-ref">27:46</span><span class="q-text">My God, my God, why have you forsaken me?</span></div>
+  </div>
+
+  <div class="book-group" data-book="mark">
+    <p class="book-label">Mark</p>
+    <div class="question-item"><span class="q-ref">2:8–9</span><span class="q-text">Why are you thinking such things? Which is easier — to say "Your sins are forgiven," or to say "Get up and walk"?</span></div>
+    <div class="question-item"><span class="q-ref">3:4</span><span class="q-text">Is it legal on the Sabbath to do good or to do evil, to save life or to destroy it?</span></div>
+    <div class="question-item"><span class="q-ref">4:21</span><span class="q-text">Is a lamp brought in to be put under a basket, rather than on a lamp stand?</span></div>
+    <div class="question-item"><span class="q-ref">4:30</span><span class="q-text">What is a good image for God's kingdom? What parable can I use to explain it?</span></div>
+    <div class="question-item"><span class="q-ref">4:40</span><span class="q-text">Why are you afraid? Have you still no faith?</span></div>
+    <div class="question-item"><span class="q-ref">5:30</span><span class="q-text">Who touched my clothes?</span></div>
+    <div class="question-item"><span class="q-ref">5:39</span><span class="q-text">Why this commotion and weeping?</span></div>
+    <div class="question-item"><span class="q-ref">7:18</span><span class="q-text">Are even you likewise without understanding?</span></div>
+    <div class="question-item"><span class="q-ref">8:12</span><span class="q-text">Why does this generation seek a sign?</span></div>
+    <div class="question-item"><span class="q-ref">8:17–18</span><span class="q-text">Do you not yet understand or comprehend? Are your hearts hardened? Do you have eyes and still not see? Ears and not hear?</span></div>
+    <div class="question-item"><span class="q-ref">8:19</span><span class="q-text">Don't you remember? How many baskets full of leftovers did you pick up?</span></div>
+    <div class="question-item"><span class="q-ref">8:23</span><span class="q-text">Do you see anything?</span></div>
+    <div class="question-item"><span class="q-ref">9:21</span><span class="q-text">How long has this been going on?</span></div>
+    <div class="question-item"><span class="q-ref">9:33</span><span class="q-text">What were you arguing about on the way?</span></div>
+    <div class="question-item"><span class="q-ref">9:50</span><span class="q-text">Salt is good — but what if salt becomes flat?</span></div>
+    <div class="question-item"><span class="q-ref">10:3</span><span class="q-text">What did Moses command you?</span></div>
+    <div class="question-item"><span class="q-ref">10:18</span><span class="q-text">Why do you call me good?</span></div>
+    <div class="question-item"><span class="q-ref">11:17</span><span class="q-text">Is it not written: "My house will be called a house of prayer for all nations"?</span></div>
+    <div class="question-item"><span class="q-ref">11:30</span><span class="q-text">John's baptism — was it from heaven, or of human origin?</span></div>
+    <div class="question-item"><span class="q-ref">12:24</span><span class="q-text">Isn't this the reason you are wrong — because you know neither the Scriptures nor the power of God?</span></div>
+    <div class="question-item"><span class="q-ref">14:6</span><span class="q-text">Why are you bothering her? She has done a beautiful thing to me.</span></div>
+    <div class="question-item"><span class="q-ref">14:37</span><span class="q-text">Simon, are you asleep? Couldn't you stay alert for one hour?</span></div>
+    <div class="question-item"><span class="q-ref">14:48</span><span class="q-text">Am I leading a rebellion, that you have come out with swords and clubs?</span></div>
+    <div class="question-item"><span class="q-ref">15:34</span><span class="q-text">My God, my God, why have you abandoned me?</span></div>
+  </div>
+
+  <div class="book-group" data-book="luke">
+    <p class="book-label">Luke</p>
+    <div class="question-item"><span class="q-ref">2:49</span><span class="q-text">Why were you looking for me? Did you not know that I must be in my Father's house?</span></div>
+    <div class="question-item"><span class="q-ref">6:33–34</span><span class="q-text">If you do good to those who do good to you, what credit is that to you? If you lend to those from whom you hope to receive, what credit is that?</span></div>
+    <div class="question-item"><span class="q-ref">6:39</span><span class="q-text">Can a blind person lead another blind person? Won't they both fall into a ditch?</span></div>
+    <div class="question-item"><span class="q-ref">6:46</span><span class="q-text">Why do you call me "Lord, Lord" and not do what I command?</span></div>
+    <div class="question-item"><span class="q-ref">7:44</span><span class="q-text">Do you see this woman?</span></div>
+    <div class="question-item"><span class="q-ref">8:25</span><span class="q-text">Where is your faith?</span></div>
+    <div class="question-item"><span class="q-ref">8:30</span><span class="q-text">What is your name?</span></div>
+    <div class="question-item"><span class="q-ref">8:45</span><span class="q-text">Who touched me?</span></div>
+    <div class="question-item"><span class="q-ref">10:26</span><span class="q-text">What is written in the law? How do you read it?</span></div>
+    <div class="question-item"><span class="q-ref">10:36</span><span class="q-text">Which of these three was a neighbor to the man who fell into the hands of robbers?</span></div>
+    <div class="question-item"><span class="q-ref">11:11–13</span><span class="q-text">Which father among you would give a snake to your child if they asked for a fish? If you who are evil know how to give good gifts, how much more will the heavenly Father give the Holy Spirit?</span></div>
+    <div class="question-item"><span class="q-ref">11:40</span><span class="q-text">Did not the maker of the outside also make the inside?</span></div>
+    <div class="question-item"><span class="q-ref">12:14</span><span class="q-text">Friend, who appointed me as your judge and arbiter?</span></div>
+    <div class="question-item"><span class="q-ref">12:26</span><span class="q-text">If even the smallest things are beyond your control, why are you anxious about the rest?</span></div>
+    <div class="question-item"><span class="q-ref">12:51</span><span class="q-text">Do you think that I have come to bring peace to the earth?</span></div>
+    <div class="question-item"><span class="q-ref">12:57</span><span class="q-text">Why do you not judge for yourselves what is right?</span></div>
+    <div class="question-item"><span class="q-ref">13:2–4</span><span class="q-text">Do you think that the suffering of these Galileans proves they were more sinful? And those eighteen killed when the tower fell?</span></div>
+    <div class="question-item"><span class="q-ref">13:18</span><span class="q-text">What is God's kingdom like? To what can I compare it?</span></div>
+    <div class="question-item"><span class="q-ref">14:3</span><span class="q-text">Does the law allow healing on the Sabbath or not?</span></div>
+    <div class="question-item"><span class="q-ref">14:31</span><span class="q-text">What king, marching into battle, would not first decide whether he can oppose the one coming against him?</span></div>
+    <div class="question-item"><span class="q-ref">16:11</span><span class="q-text">If you are not trustworthy with worldly wealth, who will trust you with true wealth?</span></div>
+    <div class="question-item"><span class="q-ref">17:17–18</span><span class="q-text">Were not ten cleansed? Where are the other nine? Was no one found to return and give praise except this foreigner?</span></div>
+    <div class="question-item"><span class="q-ref">18:7–8</span><span class="q-text">Won't God provide justice to his chosen people? But when the Son of Man comes, will he find faith on earth?</span></div>
+    <div class="question-item"><span class="q-ref">22:27</span><span class="q-text">For who is greater — the one seated at table or the one who serves?</span></div>
+    <div class="question-item"><span class="q-ref">22:35</span><span class="q-text">When I sent you out without purse or bag, did you lack anything?</span></div>
+    <div class="question-item"><span class="q-ref">22:46</span><span class="q-text">Why are you sleeping?</span></div>
+    <div class="question-item"><span class="q-ref">22:48</span><span class="q-text">Judas, are you betraying the Son of Man with a kiss?</span></div>
+    <div class="question-item"><span class="q-ref">24:17</span><span class="q-text">What are you discussing as you walk along?</span></div>
+    <div class="question-item"><span class="q-ref">24:26</span><span class="q-text">Was it not necessary that the Messiah should suffer these things and then enter his glory?</span></div>
+    <div class="question-item"><span class="q-ref">24:38</span><span class="q-text">Why are you frightened, and why do doubts arise in your hearts?</span></div>
+    <div class="question-item"><span class="q-ref">24:41</span><span class="q-text">Have you anything here to eat?</span></div>
+  </div>
+
+  <div class="book-group" data-book="john">
+    <p class="book-label">John</p>
+    <div class="question-item"><span class="q-ref">1:38</span><span class="q-text">What are you looking for?</span></div>
+    <div class="question-item"><span class="q-ref">2:4</span><span class="q-text">Woman, what does this concern of yours have to do with me?</span></div>
+    <div class="question-item"><span class="q-ref">3:10</span><span class="q-text">You are Israel's teacher, and you do not understand these things?</span></div>
+    <div class="question-item"><span class="q-ref">3:12</span><span class="q-text">If I told you about earthly things and you do not believe, how will you believe if I tell you about heavenly things?</span></div>
+    <div class="question-item"><span class="q-ref">5:6</span><span class="q-text">Do you want to be well?</span></div>
+    <div class="question-item"><span class="q-ref">5:44</span><span class="q-text">How can you believe, when you accept praise from one another and do not seek the praise that comes from God?</span></div>
+    <div class="question-item"><span class="q-ref">5:47</span><span class="q-text">If you do not believe what Moses wrote, how will you believe what I say?</span></div>
+    <div class="question-item"><span class="q-ref">6:5</span><span class="q-text">Where can we buy enough food for all these people to eat?</span></div>
+    <div class="question-item"><span class="q-ref">6:61</span><span class="q-text">Does this offend you?</span></div>
+    <div class="question-item"><span class="q-ref">6:67</span><span class="q-text">Do you also want to leave?</span></div>
+    <div class="question-item"><span class="q-ref">7:19</span><span class="q-text">Why are you trying to kill me?</span></div>
+    <div class="question-item"><span class="q-ref">8:10</span><span class="q-text">Woman, where are they? Has no one condemned you?</span></div>
+    <div class="question-item"><span class="q-ref">8:43</span><span class="q-text">Why do you not understand what I am saying?</span></div>
+    <div class="question-item"><span class="q-ref">8:46</span><span class="q-text">Can any of you prove me guilty of sin? If I am telling the truth, why do you not believe me?</span></div>
+    <div class="question-item"><span class="q-ref">9:35</span><span class="q-text">Do you believe in the Son of Man?</span></div>
+    <div class="question-item"><span class="q-ref">11:26</span><span class="q-text">Whoever lives in me and believes in me will never die — do you believe this?</span></div>
+    <div class="question-item"><span class="q-ref">11:34</span><span class="q-text">Where have you laid him?</span></div>
+    <div class="question-item"><span class="q-ref">13:12</span><span class="q-text">Do you understand what I have done for you?</span></div>
+    <div class="question-item"><span class="q-ref">13:38</span><span class="q-text">Will you really lay down your life for me?</span></div>
+    <div class="question-item"><span class="q-ref">14:9–10</span><span class="q-text">Have I been with you all this time, and still you do not know me? Don't you believe that I am in the Father and the Father is in me?</span></div>
+    <div class="question-item"><span class="q-ref">16:31</span><span class="q-text">Do you now believe?</span></div>
+    <div class="question-item"><span class="q-ref">18:4,7</span><span class="q-text">Who are you looking for?</span></div>
+    <div class="question-item"><span class="q-ref">18:11</span><span class="q-text">Shall I not drink the cup the Father has given me?</span></div>
+    <div class="question-item"><span class="q-ref">18:23</span><span class="q-text">If I spoke rightly, why did you strike me?</span></div>
+    <div class="question-item"><span class="q-ref">18:34</span><span class="q-text">Do you say this on your own, or have others told you about me?</span></div>
+    <div class="question-item"><span class="q-ref">20:15</span><span class="q-text">Woman, why are you crying? Who are you looking for?</span></div>
+    <div class="question-item"><span class="q-ref">20:29</span><span class="q-text">Have you come to believe because you have seen me?</span></div>
+    <div class="question-item"><span class="q-ref">21:5</span><span class="q-text">Children, have you caught any fish?</span></div>
+    <div class="question-item"><span class="q-ref">21:15–17</span><span class="q-text">Simon, son of John, do you love me? … Do you love me? … Do you love me?</span></div>
+    <div class="question-item"><span class="q-ref">21:22</span><span class="q-text">If I want him to remain until I return, what is that to you?</span></div>
+  </div>
+
+  <p id="noResults1" class="no-results hidden">No results found.</p>
+</div>
+
+<!-- TAB 2: Questions Asked to Jesus -->
+<div class="tab-content" id="tab-asked-to">
+  <div class="intro-block">
+    Jesus was asked approximately 183 questions across the four Gospels — by disciples, Pharisees, Sadducees, lawyers, the crowd, Roman officials, and those seeking healing. He answered directly only a handful of them.
+  </div>
+
+  <div class="book-group" data-book="matthew">
+    <p class="book-label">Matthew</p>
+    <div class="question-item"><span class="q-ref">2:2</span><span class="q-text">Where is the one who has been born king of the Jews?<span class="q-asked-by">Magi</span></span></div>
+    <div class="question-item"><span class="q-ref">8:29</span><span class="q-text">What do you want with us, Son of God? Have you come to torture us before the appointed time?<span class="q-asked-by">Demons</span></span></div>
+    <div class="question-item"><span class="q-ref">9:11</span><span class="q-text">Why does your teacher eat with tax collectors and sinners?<span class="q-asked-by">Pharisees</span></span></div>
+    <div class="question-item"><span class="q-ref">9:14</span><span class="q-text">How is it that we and the Pharisees fast often, but your disciples do not fast?<span class="q-asked-by">John's disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">11:3</span><span class="q-text">Are you the one who is to come, or should we expect someone else?<span class="q-asked-by">John the Baptist</span></span></div>
+    <div class="question-item"><span class="q-ref">12:10</span><span class="q-text">Is it lawful to heal on the Sabbath?<span class="q-asked-by">Pharisees</span></span></div>
+    <div class="question-item"><span class="q-ref">15:2</span><span class="q-text">Why do your disciples break the tradition of the elders?<span class="q-asked-by">Pharisees and teachers of the law</span></span></div>
+    <div class="question-item"><span class="q-ref">16:1</span><span class="q-text">Can you show us a sign from heaven?<span class="q-asked-by">Pharisees and Sadducees</span></span></div>
+    <div class="question-item"><span class="q-ref">17:10</span><span class="q-text">Why do the teachers of the law say that Elijah must come first?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">17:19</span><span class="q-text">Why couldn't we drive it out?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">17:24</span><span class="q-text">Doesn't your teacher pay the temple tax?<span class="q-asked-by">Temple tax collectors</span></span></div>
+    <div class="question-item"><span class="q-ref">18:1</span><span class="q-text">Who, then, is the greatest in the kingdom of heaven?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">19:3</span><span class="q-text">Is it lawful for a man to divorce his wife for any and every reason?<span class="q-asked-by">Pharisees</span></span></div>
+    <div class="question-item"><span class="q-ref">19:16</span><span class="q-text">Teacher, what good thing must I do to get eternal life?<span class="q-asked-by">Rich young man</span></span></div>
+    <div class="question-item"><span class="q-ref">19:25</span><span class="q-text">Who then can be saved?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">21:10</span><span class="q-text">Who is this?<span class="q-asked-by">Jerusalem crowd</span></span></div>
+    <div class="question-item"><span class="q-ref">21:23</span><span class="q-text">By what authority are you doing these things? Who gave you this authority?<span class="q-asked-by">Chief priests and elders</span></span></div>
+    <div class="question-item"><span class="q-ref">22:17</span><span class="q-text">Is it right to pay the imperial tax to Caesar or not?<span class="q-asked-by">Pharisees and Herodians</span></span></div>
+    <div class="question-item"><span class="q-ref">22:23–28</span><span class="q-text">At the resurrection, whose wife will she be? For she had been married to all seven brothers.<span class="q-asked-by">Sadducees</span></span></div>
+    <div class="question-item"><span class="q-ref">22:36</span><span class="q-text">Teacher, which is the greatest commandment in the Law?<span class="q-asked-by">A lawyer</span></span></div>
+    <div class="question-item"><span class="q-ref">24:3</span><span class="q-text">When will these things happen? What will be the sign of your coming and the end of the age?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">26:17</span><span class="q-text">Where do you want us to make preparations for the Passover?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">26:22</span><span class="q-text">Surely you don't mean me, Lord?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">26:68</span><span class="q-text">Prophesy to us, Messiah. Who hit you?<span class="q-asked-by">Those who arrested him</span></span></div>
+    <div class="question-item"><span class="q-ref">27:11</span><span class="q-text">Are you the king of the Jews?<span class="q-asked-by">Pilate</span></span></div>
+  </div>
+
+  <div class="book-group" data-book="mark">
+    <p class="book-label">Mark</p>
+    <div class="question-item"><span class="q-ref">1:24</span><span class="q-text">What do you want with us, Jesus of Nazareth? Have you come to destroy us?<span class="q-asked-by">Demon-possessed man</span></span></div>
+    <div class="question-item"><span class="q-ref">2:7</span><span class="q-text">Why does this fellow talk like that? Who can forgive sins but God alone?<span class="q-asked-by">Teachers of the law</span></span></div>
+    <div class="question-item"><span class="q-ref">4:38</span><span class="q-text">Teacher, don't you care if we drown?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">9:11</span><span class="q-text">Why do the teachers of the law say Elijah must come first?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">9:28</span><span class="q-text">Why couldn't we drive it out?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">10:17</span><span class="q-text">Good teacher, what must I do to inherit eternal life?<span class="q-asked-by">Rich young man</span></span></div>
+    <div class="question-item"><span class="q-ref">10:26</span><span class="q-text">Who then can be saved?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">11:28</span><span class="q-text">By what authority are you doing these things?<span class="q-asked-by">Chief priests, teachers, elders</span></span></div>
+    <div class="question-item"><span class="q-ref">12:14</span><span class="q-text">Should we pay the imperial tax to Caesar or not?<span class="q-asked-by">Pharisees and Herodians</span></span></div>
+    <div class="question-item"><span class="q-ref">13:4</span><span class="q-text">When will these things happen? What will be the sign that they are all about to be fulfilled?<span class="q-asked-by">Peter, James, John, Andrew</span></span></div>
+    <div class="question-item"><span class="q-ref">14:12</span><span class="q-text">Where do you want us to go and make preparations for the Passover?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">14:61</span><span class="q-text">Are you the Messiah, the Son of the Blessed One?<span class="q-asked-by">High priest</span></span></div>
+    <div class="question-item"><span class="q-ref">15:2</span><span class="q-text">Are you the king of the Jews?<span class="q-asked-by">Pilate</span></span></div>
+  </div>
+
+  <div class="book-group" data-book="luke">
+    <p class="book-label">Luke</p>
+    <div class="question-item"><span class="q-ref">2:48</span><span class="q-text">Son, why have you treated us like this? Your father and I have been anxiously searching for you.<span class="q-asked-by">Mary, his mother</span></span></div>
+    <div class="question-item"><span class="q-ref">4:34</span><span class="q-text">What do you want with us, Jesus of Nazareth? Have you come to destroy us?<span class="q-asked-by">Demon-possessed man</span></span></div>
+    <div class="question-item"><span class="q-ref">7:19</span><span class="q-text">Are you the one who is to come, or should we expect someone else?<span class="q-asked-by">John the Baptist's disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">10:25</span><span class="q-text">Teacher, what must I do to inherit eternal life?<span class="q-asked-by">A lawyer</span></span></div>
+    <div class="question-item"><span class="q-ref">10:29</span><span class="q-text">And who is my neighbor?<span class="q-asked-by">The lawyer</span></span></div>
+    <div class="question-item"><span class="q-ref">11:1</span><span class="q-text">Lord, teach us to pray, just as John taught his disciples.<span class="q-asked-by">A disciple</span></span></div>
+    <div class="question-item"><span class="q-ref">12:13</span><span class="q-text">Teacher, tell my brother to divide the inheritance with me.<span class="q-asked-by">Someone in the crowd</span></span></div>
+    <div class="question-item"><span class="q-ref">13:23</span><span class="q-text">Lord, are only a few people going to be saved?<span class="q-asked-by">Someone</span></span></div>
+    <div class="question-item"><span class="q-ref">18:18</span><span class="q-text">Good teacher, what must I do to inherit eternal life?<span class="q-asked-by">A rich ruler</span></span></div>
+    <div class="question-item"><span class="q-ref">20:2</span><span class="q-text">By what authority are you doing these things? Who gave you this authority?<span class="q-asked-by">Chief priests and teachers</span></span></div>
+    <div class="question-item"><span class="q-ref">20:22</span><span class="q-text">Is it right for us to pay taxes to Caesar or not?<span class="q-asked-by">Spies</span></span></div>
+    <div class="question-item"><span class="q-ref">21:7</span><span class="q-text">Teacher, when will these things happen? What will be the sign?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">22:49</span><span class="q-text">Lord, should we strike with our swords?<span class="q-asked-by">Disciples at arrest</span></span></div>
+    <div class="question-item"><span class="q-ref">23:3</span><span class="q-text">Are you the king of the Jews?<span class="q-asked-by">Pilate</span></span></div>
+  </div>
+
+  <div class="book-group" data-book="john">
+    <p class="book-label">John</p>
+    <div class="question-item"><span class="q-ref">1:38</span><span class="q-text">Rabbi, where are you staying?<span class="q-asked-by">Two disciples of John</span></span></div>
+    <div class="question-item"><span class="q-ref">2:20</span><span class="q-text">It has taken forty-six years to build this temple, and you are going to raise it in three days?<span class="q-asked-by">Jewish leaders</span></span></div>
+    <div class="question-item"><span class="q-ref">3:4</span><span class="q-text">How can someone be born when they are old? Can they enter a second time into their mother's womb?<span class="q-asked-by">Nicodemus</span></span></div>
+    <div class="question-item"><span class="q-ref">3:9</span><span class="q-text">How can this be?<span class="q-asked-by">Nicodemus</span></span></div>
+    <div class="question-item"><span class="q-ref">4:9</span><span class="q-text">You are a Jew and I am a Samaritan woman. How can you ask me for a drink?<span class="q-asked-by">Samaritan woman</span></span></div>
+    <div class="question-item"><span class="q-ref">4:12</span><span class="q-text">Are you greater than our father Jacob, who gave us the well?<span class="q-asked-by">Samaritan woman</span></span></div>
+    <div class="question-item"><span class="q-ref">6:28</span><span class="q-text">What must we do to do the works God requires?<span class="q-asked-by">The crowd</span></span></div>
+    <div class="question-item"><span class="q-ref">6:30</span><span class="q-text">What sign then will you give, that we may see it and believe you?<span class="q-asked-by">The crowd</span></span></div>
+    <div class="question-item"><span class="q-ref">6:52</span><span class="q-text">How can this man give us his flesh to eat?<span class="q-asked-by">Jewish leaders</span></span></div>
+    <div class="question-item"><span class="q-ref">7:15</span><span class="q-text">How did this man get such learning without having been taught?<span class="q-asked-by">Jewish leaders</span></span></div>
+    <div class="question-item"><span class="q-ref">8:19</span><span class="q-text">Where is your father?<span class="q-asked-by">Pharisees</span></span></div>
+    <div class="question-item"><span class="q-ref">8:25</span><span class="q-text">Who are you?<span class="q-asked-by">Jewish leaders</span></span></div>
+    <div class="question-item"><span class="q-ref">8:53</span><span class="q-text">Are you greater than our father Abraham?<span class="q-asked-by">Jewish leaders</span></span></div>
+    <div class="question-item"><span class="q-ref">9:2</span><span class="q-text">Rabbi, who sinned, this man or his parents, that he was born blind?<span class="q-asked-by">Disciples</span></span></div>
+    <div class="question-item"><span class="q-ref">10:24</span><span class="q-text">How long will you keep us in suspense? If you are the Messiah, tell us plainly.<span class="q-asked-by">Jewish leaders</span></span></div>
+    <div class="question-item"><span class="q-ref">13:6</span><span class="q-text">Lord, are you going to wash my feet?<span class="q-asked-by">Peter</span></span></div>
+    <div class="question-item"><span class="q-ref">13:25</span><span class="q-text">Lord, who is it?<span class="q-asked-by">The Beloved Disciple</span></span></div>
+    <div class="question-item"><span class="q-ref">13:36</span><span class="q-text">Lord, where are you going?<span class="q-asked-by">Peter</span></span></div>
+    <div class="question-item"><span class="q-ref">14:5</span><span class="q-text">Lord, we don't know where you are going, so how can we know the way?<span class="q-asked-by">Thomas</span></span></div>
+    <div class="question-item"><span class="q-ref">14:8</span><span class="q-text">Lord, show us the Father and that will be enough for us.<span class="q-asked-by">Philip</span></span></div>
+    <div class="question-item"><span class="q-ref">14:22</span><span class="q-text">Lord, why do you intend to show yourself to us and not to the world?<span class="q-asked-by">Judas (not Iscariot)</span></span></div>
+    <div class="question-item"><span class="q-ref">18:33</span><span class="q-text">Are you the king of the Jews?<span class="q-asked-by">Pilate</span></span></div>
+    <div class="question-item"><span class="q-ref">18:38</span><span class="q-text">What is truth?<span class="q-asked-by">Pilate</span></span></div>
+    <div class="question-item"><span class="q-ref">19:9</span><span class="q-text">Where do you come from?<span class="q-asked-by">Pilate</span></span></div>
+    <div class="question-item"><span class="q-ref">21:12</span><span class="q-text">Who are you?<span class="q-asked-by">Disciples (unspoken)</span></span></div>
+  </div>
+
+  <p id="noResults2" class="no-results hidden">No results found.</p>
+</div>
+
+<!-- TAB 3: Questions Jesus Answered -->
+<div class="tab-content" id="tab-answered">
+  <div class="intro-block">
+    Of the 183 questions put to Jesus, he answered directly fewer than ten. This tab collects every substantive reply he gave, categorized by type. Direct answers are rare. What is far more common is a response that reframes, expands, or redirects the question entirely.
+  </div>
+
+  <div class="section-divider"><span class="section-label">Direct Answers</span></div>
+
+  <div class="answer-card" data-type="direct">
+    <div class="card-meta">
+      <span class="ref-badge">Matt 18:21–22</span>
+      <span class="type-badge direct">Direct Answer</span>
+      <span class="asker-label">Peter</span>
+    </div>
+    <div class="question-text">Lord, how many times shall I forgive my brother or sister who sins against me? Up to seven times?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">Not seven times, but seventy-seven times.</div>
+    <div class="note-text">One of the clearest direct answers in the Gospels. Jesus obliterates the premise that forgiveness has a ceiling.</div>
+  </div>
+
+  <div class="answer-card" data-type="direct">
+    <div class="card-meta">
+      <span class="ref-badge">Mark 12:28–31</span>
+      <span class="type-badge direct">Direct Answer</span>
+      <span class="asker-label">A teacher of the law</span>
+    </div>
+    <div class="question-text">Of all the commandments, which is the most important?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">Love the Lord your God with all your heart, soul, mind, and strength. The second is: love your neighbor as yourself. There is no commandment greater than these.</div>
+    <div class="note-text">Asked for one commandment, he gives two — and insists they are inseparable.</div>
+  </div>
+
+  <div class="answer-card" data-type="direct">
+    <div class="card-meta">
+      <span class="ref-badge">Mark 14:61–62</span>
+      <span class="type-badge direct">Direct Answer</span>
+      <span class="asker-label">The high priest</span>
+    </div>
+    <div class="question-text">Are you the Messiah, the Son of the Blessed One?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">I am. And you will see the Son of Man seated at the right hand of Power, coming with the clouds of heaven.</div>
+    <div class="note-text">Throughout his ministry Jesus answered this question obliquely. Here, at the moment of maximum cost, he answers directly with the divine name: I AM.</div>
+  </div>
+
+  <div class="answer-card" data-type="direct">
+    <div class="card-meta">
+      <span class="ref-badge">Matt 17:19–20</span>
+      <span class="type-badge direct">Direct Answer</span>
+      <span class="asker-label">Disciples</span>
+    </div>
+    <div class="question-text">Why couldn't we drive it out?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">Because you have so little faith. If you have faith as small as a mustard seed, nothing will be impossible for you.</div>
+    <div class="note-text">No parable, no redirection. A clean, direct diagnosis: little faith.</div>
+  </div>
+
+  <div class="section-divider"><span class="section-label">Substantive Replies</span></div>
+
+  <div class="answer-card" data-type="substantive">
+    <div class="card-meta">
+      <span class="ref-badge">Luke 10:25–37</span>
+      <span class="type-badge substantive">Substantive Reply</span>
+      <span class="asker-label">A lawyer</span>
+    </div>
+    <div class="question-text">And who is my neighbor?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">The Parable of the Good Samaritan. Which of these three was a neighbor to the man who fell into the hands of robbers? Go and do likewise.</div>
+    <div class="note-text">The lawyer wanted a definition. Jesus told a story, made the lawyer answer his own question, then sent him to live it.</div>
+  </div>
+
+  <div class="answer-card" data-type="substantive">
+    <div class="card-meta">
+      <span class="ref-badge">John 3:1–15</span>
+      <span class="type-badge substantive">Substantive Reply</span>
+      <span class="asker-label">Nicodemus</span>
+    </div>
+    <div class="question-text">How can someone be born when they are old?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">No one can enter the kingdom of God unless they are born of water and the Spirit. Just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up, that everyone who believes may have eternal life.</div>
+    <div class="note-text">Nicodemus took the metaphor literally. Jesus didn't mock him. He unpacked it with a deeper one, pointing toward his own death and resurrection as the answer.</div>
+  </div>
+
+  <div class="answer-card" data-type="substantive">
+    <div class="card-meta">
+      <span class="ref-badge">John 18:33–37</span>
+      <span class="type-badge substantive">Substantive Reply</span>
+      <span class="asker-label">Pilate</span>
+    </div>
+    <div class="question-text">Are you the king of the Jews?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">My kingdom is not of this world. You say that I am a king. For this reason I was born, and for this I came into the world: to testify to the truth. Everyone on the side of truth listens to me.</div>
+    <div class="note-text">He neither confirms nor denies the political charge. He redefines kingship entirely, then leaves Pilate with the deeper question: What is truth?</div>
+  </div>
+
+  <div class="answer-card" data-type="substantive">
+    <div class="card-meta">
+      <span class="ref-badge">Matt 22:15–22</span>
+      <span class="type-badge substantive">Substantive Reply</span>
+      <span class="asker-label">Pharisees and Herodians</span>
+    </div>
+    <div class="question-text">Is it right to pay the imperial tax to Caesar or not?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">Whose image is on the coin? Give back to Caesar what is Caesar's, and to God what is God's.</div>
+    <div class="note-text">A trap designed so either answer is self-destructive. Jesus escapes by turning the question inside out — and makes a genuinely profound statement about ultimate allegiance.</div>
+  </div>
+
+  <div class="answer-card" data-type="substantive">
+    <div class="card-meta">
+      <span class="ref-badge">Matt 24 / Mark 13 / Luke 21</span>
+      <span class="type-badge substantive">Substantive Reply</span>
+      <span class="asker-label">Disciples</span>
+    </div>
+    <div class="question-text">When will these things happen? What will be the sign of your coming?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">There will be wars, famines, earthquakes. The gospel will be preached in the whole world. But about that day or hour no one knows, not even the angels, nor the Son, but only the Father. Therefore keep watch.</div>
+    <div class="note-text">His longest answer to a question in the Synoptics. He answers the when question only to the extent of describing signs. His final answer to timing: no one knows. Stay awake.</div>
+  </div>
+
+  <div class="answer-card" data-type="substantive">
+    <div class="card-meta">
+      <span class="ref-badge">John 14:2–6</span>
+      <span class="type-badge substantive">Substantive Reply</span>
+      <span class="asker-label">Thomas</span>
+    </div>
+    <div class="question-text">Lord, we don't know where you are going, so how can we know the way?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">I am the way and the truth and the life. No one comes to the Father except through me.</div>
+    <div class="note-text">The answer to "where are you going?" turns out to be an answer about who Jesus is.</div>
+  </div>
+
+  <div class="section-divider"><span class="section-label">Notable Silence</span></div>
+
+  <div class="answer-card" data-type="silence">
+    <div class="card-meta">
+      <span class="ref-badge">John 18:38</span>
+      <span class="type-badge silence">Notable Silence</span>
+      <span class="asker-label">Pilate</span>
+    </div>
+    <div class="question-text">What is truth?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">[Nothing. He said nothing.]</div>
+    <div class="note-text">Pilate asks what truth is while standing in front of the one who said "I am the truth." The answer was already in the room. The silence is not empty. It is the most complete answer Jesus could have given to someone not yet able to receive it.</div>
+  </div>
+
+  <div class="answer-card" data-type="silence">
+    <div class="card-meta">
+      <span class="ref-badge">Matt 27:12–14</span>
+      <span class="type-badge silence">Notable Silence</span>
+      <span class="asker-label">Pilate and chief priests</span>
+    </div>
+    <div class="question-text">Don't you hear the testimony they are bringing against you?</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">[He made no reply, not even to a single charge — to the great amazement of the governor.]</div>
+    <div class="note-text">Matthew notes Pilate's astonishment. Isaiah had prophesied it: he was led like a sheep to the slaughter, and did not open his mouth. The silence is a kind of answer.</div>
+  </div>
+
+  <div class="answer-card" data-type="silence">
+    <div class="card-meta">
+      <span class="ref-badge">Luke 23:8–9</span>
+      <span class="type-badge silence">Notable Silence</span>
+      <span class="asker-label">Herod Antipas</span>
+    </div>
+    <div class="question-text">He plied him with many questions.</div>
+    <span class="answer-label">Jesus answered</span>
+    <div class="answer-text">[He gave him no answer.]</div>
+    <div class="note-text">Herod wanted a miracle for entertainment. Jesus gave him nothing. Some people do not receive answers because they are not truly asking.</div>
+  </div>
+
+  <p id="noResults3" class="no-results hidden">No results found.</p>
+</div>
+
+<script>
+  let activeTab = 'asked-by';
+
+  function switchTab(tabName, btn) {
+    activeTab = tabName;
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('searchInput').value = '';
+    filterAll();
+  }
+
+  function filterAll() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const activeContent = document.querySelector('.tab-content.active');
+
+    // Handle question items (tabs 1 and 2)
+    const items = activeContent.querySelectorAll('.question-item');
+    if (items.length > 0) {
+      items.forEach(item => {
+        item.classList.toggle('hidden', query.length > 0 && !item.textContent.toLowerCase().includes(query));
+      });
+      activeContent.querySelectorAll('.book-group').forEach(group => {
+        const visible = [...group.querySelectorAll('.question-item')].some(i => !i.classList.contains('hidden'));
+        group.style.display = visible ? '' : 'none';
+      });
+    }
+
+    // Handle answer cards (tab 3)
+    const cards = activeContent.querySelectorAll('.answer-card');
+    if (cards.length > 0) {
+      cards.forEach(card => {
+        card.classList.toggle('hidden', query.length > 0 && !card.textContent.toLowerCase().includes(query));
+      });
+      activeContent.querySelectorAll('.section-divider').forEach(div => {
+        let next = div.nextElementSibling;
+        let hasVisible = false;
+        while (next && !next.classList.contains('section-divider')) {
+          if (next.classList.contains('answer-card') && !next.classList.contains('hidden')) hasVisible = true;
+          next = next.nextElementSibling;
+        }
+        div.style.display = hasVisible ? '' : 'none';
+      });
+    }
+
+    // No results
+    const noResults = activeContent.querySelector('[id^="noResults"]');
+    if (noResults) {
+      const allItems = [...items, ...cards];
+      const anyVisible = allItems.some(i => !i.classList.contains('hidden'));
+      noResults.classList.toggle('hidden', !query || anyVisible);
+    }
+  }
+</script>
+
+</body>
+</html>
